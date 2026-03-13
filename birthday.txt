@@ -1,0 +1,154 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+color:white;
+overflow:hidden;
+}
+
+.container{
+padding-top:80px;
+}
+
+h1{
+font-size:28px;
+}
+
+#name{
+font-size:40px;
+font-weight:bold;
+border-right:3px solid white;
+display:inline-block;
+padding-right:5px;
+}
+
+.cake{
+font-size:90px;
+margin-top:40px;
+cursor:pointer;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-15px)}
+}
+
+.message{
+margin-top:20px;
+font-size:20px;
+display:none;
+padding:0 20px;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Happy Birthday</h1>
+
+<div id="name"></div>
+
+<div class="cake" onclick="explodeCake()">🎂</div>
+
+<div class="message" id="msg">
+You are the most special person in my life ❤️  
+May your birthday be full of love, smiles and happiness.  
+Happy Birthday My Love 🎉
+</div>
+
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+
+// NAME TYPING ANIMATION
+
+const text = "Usha Hansdah❤️";
+let index = 0;
+
+function typeName(){
+if(index < text.length){
+document.getElementById("name").innerHTML += text.charAt(index);
+index++;
+setTimeout(typeName,120);
+}
+}
+
+typeName();
+
+
+// CONFETTI EXPLOSION
+
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let pieces = [];
+
+function explodeCake(){
+
+document.getElementById("msg").style.display="block";
+
+pieces=[];
+
+for(let i=0;i<150;i++){
+pieces.push({
+x:canvas.width/2,
+y:canvas.height/2,
+size:Math.random()*8+4,
+speedX:(Math.random()-0.5)*10,
+speedY:(Math.random()-0.5)*10,
+gravity:0.2
+});
+}
+
+animate();
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+pieces.forEach(p=>{
+p.x+=p.speedX;
+p.y+=p.speedY;
+p.speedY+=p.gravity;
+
+ctx.fillStyle="white";
+ctx.fillRect(p.x,p.y,p.size,p.size);
+});
+
+requestAnimationFrame(animate);
+
+}
+
+</script>
+
+</body>
+</html>
+```
